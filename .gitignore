@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 *.pkl
+!backend/model/*.pkl
 *.egg-info/
 dist/
 build/
