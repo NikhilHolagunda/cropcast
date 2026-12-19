@@ -54,6 +54,26 @@ This is a full-stack ML application with:
 | Temperature | 7.8% |
 | pH | 3.8% |
 
+## Start here (Windows, one click)
+
+Live demo: https://cropcast-app-two.vercel.app
+
+1. Install and open [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+2. Double-click **`Start CropCast.bat`**. The first start takes a few minutes (it trains the model).
+3. Your browser opens http://localhost:5173.
+4. When you are done, double-click **`Stop CropCast.bat`**.
+
+## Tests
+
+Every push and pull request runs the API tests (health, metadata, predictions on known rows, input
+checks) and the frontend lint and build on GitHub Actions. To run the API tests yourself:
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
 ## Quick Start
 
 ### Option 1: Docker (Recommended)

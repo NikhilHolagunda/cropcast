@@ -144,7 +144,7 @@ export default function App() {
         setResult(demoPrediction(inputs))
         setMode('demo')
       }
-    } catch (e) {
+    } catch {
       const fallback = demoPrediction(inputs)
       setResult(fallback)
       setMode('demo')

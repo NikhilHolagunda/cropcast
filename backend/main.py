@@ -5,6 +5,7 @@ import joblib
 import json
 import os
 import numpy as np
+import pandas as pd
 
 app = FastAPI(
     title="CropCast API",
@@ -66,15 +67,7 @@ def get_metadata():
 @app.post("/predict", response_model=PredictionResult)
 def predict(input_data: PredictionInput):
     try:
-        features = np.array([[
-            input_data.nitrogen,
-            input_data.phosphorus,
-            input_data.potassium,
-            input_data.temperature,
-            input_data.humidity,
-            input_data.ph,
-            input_data.rainfall,
-        ]])
+        features = pd.DataFrame([input_data.model_dump()], columns=metadata["features"])
 
         probabilities = model.predict_proba(features)[0]
         predicted_idx = np.argmax(probabilities)
