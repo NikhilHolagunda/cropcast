@@ -1,6 +1,8 @@
-fastapi>=0.115.0
-uvicorn>=0.30.0
-scikit-learn>=1.5.0
-pandas>=2.2.0
-numpy>=1.26.0
-joblib>=1.4.0
+# Pinned so the saved model in model/*.pkl always loads with the scikit-learn version that made it.
+# If you change scikit-learn, run `python train_model.py` again and commit the new model files.
+fastapi==0.168.3
+uvicorn==0.58.0
+scikit-learn==1.8.0
+pandas==3.1.2
+numpy==2.4.6
+joblib==1.6.0
